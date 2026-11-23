@@ -1,30 +1,53 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'social_media/social_media.dart';
 
 class SocialMediaScreen extends StatelessWidget {
-  const SocialMediaScreen({super.key});
+  // Gi-keep ra ni para dili mag-error ang main_screen.dart.
+  // Ang gigamit sa newsfeed kay ang instagramUsername sa ubos.
+  final String username;
+
+  const SocialMediaScreen({
+    super.key,
+    this.username = 'admin',
+  });
+
+  // Mga account details (usba lang diri kung gusto nimo)
+  static const String facebookName = 'Jamaillah Santi';
+  static const String instagramUsername = 'jammmyyy';
+  static const String youtubeHandle = '@jamjam';
 
   Widget buildAccount(
     BuildContext context,
     IconData icon,
     String name,
-    String username,
-  ) {
+    String accountName, {
+    VoidCallback? onTap,
+  }) {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
         leading: Icon(icon, color: AppColors.maroon, size: 30),
         title: Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
-        subtitle: Text(username),
+        subtitle: Text(accountName),
         trailing: const Icon(Icons.chevron_right),
-        onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('$name: $username'),
-              backgroundColor: AppColors.maroon,
-            ),
-          );
-        },
+        onTap: onTap ??
+            () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('$name: $accountName'),
+                  backgroundColor: AppColors.maroon,
+                ),
+              );
+            },
+      ),
+    );
+  }
+
+  void openNewsfeed(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => const SocialMediaPage(username: instagramUsername),
       ),
     );
   }
@@ -52,14 +75,28 @@ class SocialMediaScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text('Tap an account to display its username.'),
+                const Text('Choose a social media account to open.'),
                 const SizedBox(height: 20),
                 buildAccount(
-                    context, Icons.facebook, 'Facebook', 'student.sample'),
-                buildAccount(context, Icons.camera_alt, 'Instagram',
-                    '@student.sample'),
-                buildAccount(context, Icons.play_circle_fill, 'YouTube',
-                    '@StudentChannel'),
+                  context,
+                  Icons.facebook,
+                  'Facebook',
+                  facebookName,
+                ),
+                // Instagram opens the newsfeed
+                buildAccount(
+                  context,
+                  Icons.camera_alt,
+                  'Instagram',
+                  '@$instagramUsername',
+                  onTap: () => openNewsfeed(context),
+                ),
+                buildAccount(
+                  context,
+                  Icons.play_circle_fill,
+                  'YouTube',
+                  youtubeHandle,
+                ),
               ],
             ),
           ),

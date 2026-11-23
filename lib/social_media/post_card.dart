@@ -89,6 +89,7 @@ class _PostCardState extends State<PostCard> {
   @override
   Widget build(BuildContext context) {
     final username = widget.post.username.trim();
+    final int likes = isLiked ? 1 : 0;
 
     return Center(
       child: ConstrainedBox(
@@ -104,7 +105,7 @@ class _PostCardState extends State<PostCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header: avatar + username
+              // Header: avatar + username + time
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 10, 4, 10),
                 child: Row(
@@ -112,12 +113,24 @@ class _PostCardState extends State<PostCard> {
                     buildAvatar(username),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(
-                        username,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: username,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            TextSpan(
+                              text: '  •  now',
+                              style: TextStyle(color: Colors.grey.shade600),
+                            ),
+                          ],
                         ),
+                        style: const TextStyle(fontSize: 15),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     IconButton(
@@ -150,7 +163,7 @@ class _PostCardState extends State<PostCard> {
                 ),
               ),
 
-              // Action row: like, comment, share
+              // Action row: like, comment, share, save
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Row(
@@ -175,17 +188,24 @@ class _PostCardState extends State<PostCard> {
                       icon: const Icon(Icons.send_outlined, size: 26),
                     ),
                     const Spacer(),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 12),
-                      child: Text(
-                        isLiked ? 'Liked' : 'Like',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: isLiked ? Colors.red : Colors.grey.shade700,
-                        ),
-                      ),
+                    IconButton(
+                      onPressed: () {},
+                      tooltip: 'Save',
+                      icon: const Icon(Icons.bookmark_border, size: 28),
                     ),
                   ],
+                ),
+              ),
+
+              // Likes
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 4),
+                child: Text(
+                  '$likes ${likes == 1 ? 'like' : 'likes'}',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
                 ),
               ),
 

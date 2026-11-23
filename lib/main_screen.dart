@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'calculator_screen.dart';
 import 'demo_auth.dart';
-import 'home_screen.dart';
-import 'profile_screen.dart';
+import 'dashboard_page.dart';
+import 'calculator_screen.dart';
+import 'profile_page.dart';
 import 'social_media/social_media.dart';
 
 class MainScreen extends StatefulWidget {
@@ -13,7 +13,7 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  int currentIndex = 0;
+  int selectedIndex = 0;
 
   late final List<Widget> pages;
 
@@ -21,41 +21,51 @@ class _MainScreenState extends State<MainScreen> {
   void initState() {
     super.initState();
 
-    pages = [
-      HomeScreen(onNavigate: changeTab),
-      const CalculatorScreen(),
-      const ProfileScreen(),
-      SocialMediaPage(
-        username: DemoAuth.currentUsername!,
-      ),
-    ];
-  }
+    final username = DemoAuth.currentUsername!;
 
-  void changeTab(int index) {
-    setState(() => currentIndex = index);
+    pages = [
+      DashboardPage(username: username),
+      const CalculatorScreen(),
+      SocialMediaPage(username: username),
+      ProfilePage(username: username),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(
-        index: currentIndex,
+        index: selectedIndex,
         children: pages,
       ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
+        selectedIndex: selectedIndex,
         onDestinationSelected: (int index) {
           setState(() {
-            currentIndex = index;
+            selectedIndex = index;
           });
         },
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
           NavigationDestination(
-              icon: Icon(Icons.calculate_outlined), label: 'Calculator'),
+            icon: Icon(Icons.dashboard_outlined),
+            selectedIcon: Icon(Icons.dashboard),
+            label: 'Dashboard',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.person_outline), label: 'Profile'),
-          NavigationDestination(icon: Icon(Icons.share), label: 'Social Media'),
+            icon: Icon(Icons.calculate_outlined),
+            selectedIcon: Icon(Icons.calculate),
+            label: 'Calculator',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.people_outline),
+            selectedIcon: Icon(Icons.people),
+            label: 'Social',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
       ),
     );
