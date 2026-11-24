@@ -58,6 +58,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '896941656678',
     projectId: 'santinavigationapp',
     authDomain: 'santinavigationapp.firebaseapp.com',
+    databaseURL: 'https://santinavigationapp-default-rtdb.firebaseio.com',
     storageBucket: 'santinavigationapp.firebasestorage.app',
     measurementId: 'G-HFVQW3J50G',
   );
