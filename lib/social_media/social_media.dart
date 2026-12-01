@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../app_colors.dart';
+import '../demo_auth.dart';
 import 'create_post_sheet.dart';
 import 'post.dart';
 import 'post_card.dart';
@@ -47,6 +48,12 @@ class _SocialMediaPageState extends State<SocialMediaPage> {
   ];
 
   static const String _storageKey = 'social_media_posts';
+
+  // Display name (Jamaillah kung admin) ug ang initial niini
+  String get displayName => DemoAuth.displayNameFor(widget.username);
+
+  String get initial =>
+      displayName.isNotEmpty ? displayName[0].toUpperCase() : '?';
 
   @override
   void initState() {
@@ -137,8 +144,6 @@ class _SocialMediaPageState extends State<SocialMediaPage> {
   // ---------- STORIES ----------
 
   Widget buildYourStory() {
-    final String initial =
-        widget.username.isNotEmpty ? widget.username[0].toUpperCase() : '?';
     final Color bg = Theme.of(context).scaffoldBackgroundColor;
 
     return Padding(
@@ -205,7 +210,7 @@ class _SocialMediaPageState extends State<SocialMediaPage> {
   }
 
   Widget buildStory(String name) {
-    final String initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
+    final String storyInitial = name.isNotEmpty ? name[0].toUpperCase() : '?';
     final Color fill =
         Colors.primaries[name.hashCode.abs() % Colors.primaries.length];
     final Color bg = Theme.of(context).scaffoldBackgroundColor;
@@ -240,7 +245,7 @@ class _SocialMediaPageState extends State<SocialMediaPage> {
               child: CircleAvatar(
                 backgroundColor: fill,
                 child: Text(
-                  initial,
+                  storyInitial,
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 22,
@@ -283,8 +288,6 @@ class _SocialMediaPageState extends State<SocialMediaPage> {
   // ---------- BOTTOM BAR ----------
 
   Widget buildBottomBar() {
-    final String initial =
-        widget.username.isNotEmpty ? widget.username[0].toUpperCase() : '?';
     final Color iconColor = Colors.grey.shade800;
 
     return Container(

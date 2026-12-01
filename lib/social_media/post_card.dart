@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'post.dart';
+import '../demo_auth.dart';
 
 class PostCard extends StatefulWidget {
   final Post post;
@@ -88,7 +89,7 @@ class _PostCardState extends State<PostCard> {
 
   @override
   Widget build(BuildContext context) {
-    final username = widget.post.username.trim();
+    final username = DemoAuth.displayNameFor(widget.post.username.trim());
     final int likes = isLiked ? 1 : 0;
 
     return Center(

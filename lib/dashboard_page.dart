@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'student_crud_page.dart';
+import 'image_upload_page.dart';
 
 class _Task {
   final String title;
@@ -440,6 +441,33 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
+  // ---------- UPLOAD IMAGE ----------
+
+  Widget buildUploadImageButton() {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton.icon(
+        onPressed: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => const ImageUploadPage(),
+            ),
+          );
+        },
+        icon: const Icon(Icons.cloud_upload),
+        label: const Text('Upload Image'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.maroon,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -465,6 +493,8 @@ class _DashboardPageState extends State<DashboardPage> {
                 buildOverviewCard(),
                 const SizedBox(height: 16),
                 buildStudentRecordsCard(),
+                const SizedBox(height: 20),
+                buildUploadImageButton(),
                 const SizedBox(height: 16),
               ],
             ),

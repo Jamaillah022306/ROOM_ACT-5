@@ -2,12 +2,20 @@ class DemoAuth {
   static String? registeredUsername;
   static String? registeredPassword;
   static String? currentUsername;
- 
+
+  // Name nga ipakita sa app (dili ang login username)
+  static const String adminDisplayName = 'Jamaillah';
+
+  static String displayNameFor(String username) {
+    if (username == 'admin') return adminDisplayName;
+    return username;
+  }
+
   static bool login(String username, String password) {
-    final isAdmin = 
+    final isAdmin =
         username == 'admin' && password == 'admin123';
 
-    final isRegisteredUser = 
+    final isRegisteredUser =
         registeredUsername != null &&
         username == registeredUsername &&
         password == registeredPassword;
@@ -18,7 +26,7 @@ class DemoAuth {
     }
     return false;
   }
- 
+
   static void register(String username, String password) {
     registeredUsername = username;
     registeredPassword = password;
