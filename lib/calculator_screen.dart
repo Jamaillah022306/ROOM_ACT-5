@@ -153,9 +153,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('My Calculator'),
-      ),
       body: Container(
         width: double.infinity,
         height: double.infinity,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'demo_auth.dart';
-import 'login_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 void showLogoutDialog(BuildContext context) {
   showDialog(
@@ -15,15 +14,12 @@ void showLogoutDialog(BuildContext context) {
         ),
         ElevatedButton(
           style: ElevatedButton.styleFrom(minimumSize: const Size(100, 40)),
-          onPressed: () {
-            DemoAuth.logout();
+          onPressed: () async {
+            // Close the dialog first.
+            Navigator.pop(ctx);
 
-            Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(
-                builder: (context) => const LoginScreen(),
-              ),
-              (route) => false,
-            );
+            // No Navigator to LoginScreen here. AuthGate shows it after sign out.
+            await FirebaseAuth.instance.signOut();
           },
           child: const Text('Log out'),
         ),

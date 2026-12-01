@@ -1,9 +1,7 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../app_colors.dart';
-import '../demo_auth.dart';
 import 'create_post_sheet.dart';
 import 'post.dart';
 import 'post_card.dart';
@@ -49,8 +47,8 @@ class _SocialMediaPageState extends State<SocialMediaPage> {
 
   static const String _storageKey = 'social_media_posts';
 
-  // Display name (Jamaillah kung admin) ug ang initial niini
-  String get displayName => DemoAuth.displayNameFor(widget.username);
+  // Display name (the part before @ of the signed-in email) ug ang initial niini
+  String get displayName => displayNameFor(widget.username);
 
   String get initial =>
       displayName.isNotEmpty ? displayName[0].toUpperCase() : '?';
@@ -384,10 +382,8 @@ class _SocialMediaPageState extends State<SocialMediaPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Social Media'),
-      ),
-      body: Center(
+      body: SafeArea(
+        child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
           child: ListView.builder(
@@ -410,6 +406,7 @@ class _SocialMediaPageState extends State<SocialMediaPage> {
               );
             },
           ),
+        ),
         ),
       ),
       bottomNavigationBar: buildBottomBar(),

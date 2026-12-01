@@ -55,49 +55,48 @@ class SocialMediaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Social Media'),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 500),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Connect With Me',
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.maroon,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 500),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Connect With Me',
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.maroon,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                const Text('Choose a social media account to open.'),
-                const SizedBox(height: 20),
-                buildAccount(
-                  context,
-                  Icons.facebook,
-                  'Facebook',
-                  facebookName,
-                ),
-                // Instagram opens the newsfeed
-                buildAccount(
-                  context,
-                  Icons.camera_alt,
-                  'Instagram',
-                  '@$instagramUsername',
-                  onTap: () => openNewsfeed(context),
-                ),
-                buildAccount(
-                  context,
-                  Icons.play_circle_fill,
-                  'YouTube',
-                  youtubeHandle,
-                ),
-              ],
+                  const SizedBox(height: 8),
+                  const Text('Choose a social media account to open.'),
+                  const SizedBox(height: 20),
+                  buildAccount(
+                    context,
+                    Icons.facebook,
+                    'Facebook',
+                    facebookName,
+                  ),
+                  // Instagram opens the newsfeed
+                  buildAccount(
+                    context,
+                    Icons.camera_alt,
+                    'Instagram',
+                    '@$instagramUsername',
+                    onTap: () => openNewsfeed(context),
+                  ),
+                  buildAccount(
+                    context,
+                    Icons.play_circle_fill,
+                    'YouTube',
+                    youtubeHandle,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

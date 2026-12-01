@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
 import 'post.dart';
-import '../demo_auth.dart';
+
+// Shows the part before the @ when the username is an email address.
+String displayNameFor(String username) {
+  final name = username.trim();
+  final at = name.indexOf('@');
+  if (at > 0) {
+    return name.substring(0, at);
+  }
+  return name;
+}
 
 class PostCard extends StatefulWidget {
   final Post post;
@@ -89,7 +98,7 @@ class _PostCardState extends State<PostCard> {
 
   @override
   Widget build(BuildContext context) {
-    final username = DemoAuth.displayNameFor(widget.post.username.trim());
+    final username = displayNameFor(widget.post.username);
     final int likes = isLiked ? 1 : 0;
 
     return Center(
